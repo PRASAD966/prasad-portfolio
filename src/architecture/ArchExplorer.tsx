@@ -79,7 +79,7 @@ export default function ArchExplorer({ initial = 'tryon' }: { initial?: string }
       </div>
       <div className="card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
-          <div><h3 className="text-lg">{g.title}</h3><p className="text-sm text-muted">{g.summary}</p></div>
+          <div><h2 className="text-lg">{g.title}</h2><p className="text-sm text-muted">{g.summary}</p></div>
           <Conceptual />
         </div>
         <ReactFlowProvider><Flow id={id} onPick={pick} picked={node?.id ?? null} /></ReactFlowProvider>

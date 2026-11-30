@@ -29,7 +29,7 @@ export default function Expertise() {
             <p className="mb-3 text-sm text-muted">{coarse ? 'Lightweight view for mobile:' : 'WebGL is unavailable, so a lightweight view is shown:'} tap a technology.</p>
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
               {skills.filter((s) => s.logo).filter((s, i, a) => a.findIndex((t) => t.logo === s.logo) === i).map((s) => (
-                <button key={s.id} onClick={() => setSel(s.id)} aria-label={s.name} aria-pressed={sel === s.id} className="card grid place-items-center p-3" style={sel === s.id ? { borderColor: 'var(--accent)' } : undefined}><Logo k={s.logo} name={s.name} size={26} /></button>
+                <button key={s.id} onClick={() => setSel(s.id)} aria-pressed={sel === s.id} className="card grid place-items-center p-3" style={sel === s.id ? { borderColor: 'var(--accent)' } : undefined}><Logo k={s.logo} name={s.name} size={26} /><span className="sr-only">{s.name}</span></button>
               ))}
             </div>
           </div>
@@ -38,11 +38,11 @@ export default function Expertise() {
           <AnimatePresence mode="wait">
             {selected && (
               <motion.div key={selected.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                <div className="mb-3 flex items-center gap-3"><Logo k={selected.logo} name={selected.name} size={36} /><div><h3 className="text-2xl">{selected.name}</h3><p className="mono text-xs text-muted">{selected.category}</p></div></div>
+                <div className="mb-3 flex items-center gap-3"><Logo k={selected.logo} name={selected.name} size={36} /><div><h2 className="text-2xl">{selected.name}</h2><p className="mono text-xs text-muted">{selected.category}</p></div></div>
                 <span className={`chip ${selected.evidence === 'resume' ? 'chip-ok' : ''}`}>{selected.evidence === 'resume' ? 'Listed on résumé' : 'Tooling I use'}</span>
-                <h4 className="mt-5 text-sm font-semibold">Used in</h4>
+                <h3 className="mt-5 text-sm font-semibold">Used in</h3>
                 {selected.projects.length ? (
-                  <ul className="mt-2 grid gap-2">{selected.projects.map((id) => { const p = projects.find((x) => x.id === id)!; return <li key={id}><Link className="text-accent underline-offset-4 hover:underline" to={`/projects/${id}`}>{p.title}</Link> <span className="text-sm text-muted">· {p.tagline}</span></li> })}</ul>
+                  <ul className="mt-2 grid gap-2">{selected.projects.map((id) => { const p = projects.find((x) => x.id === id)!; return <li key={id}><Link className="text-accent underline underline-offset-4 hover:no-underline" to={`/projects/${id}`}>{p.title}</Link> <span className="text-sm text-muted">· {p.tagline}</span></li> })}</ul>
                 ) : <p className="mt-2 text-sm text-muted">Listed on résumé as a general skill; not mapped to one of the three featured projects.</p>}
               </motion.div>
             )}
@@ -59,10 +59,10 @@ export default function Expertise() {
           <span className="mono text-xs text-muted">Project:</span>
           {[{ id: 'all', title: 'All' }, ...projects].map((p) => <button key={p.id} className="btn !py-1 text-xs" aria-pressed={project === p.id} onClick={() => setProject(p.id)} style={project === p.id ? { borderColor: 'var(--accent-2)', color: 'var(--accent-2)' } : undefined}>{p.title}</button>)}
         </div>
-        <motion.ul layout className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label={`${list.length} technologies`}>
+        <motion.ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label={`${list.length} technologies`}>
           <AnimatePresence>
             {list.map((s) => (
-              <motion.li key={s.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.2 }}>
+              <motion.li key={s.id} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.2 }}>
                 <button onClick={() => { setSel(s.id); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="card card-hover flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm">
                   <Logo k={s.logo} name={s.name} size={22} /><span className="grow">{s.name}</span>{s.evidence === 'tooling' && <span className="chip">tool</span>}
                 </button>

@@ -20,7 +20,7 @@ export default function Analytics() {
   usePageSeo('analytics')
   const a = useAnalytics()
   return (
-    <div className="container-x section">
+    <div className="container-x section" style={{ minHeight: a.status === 'ready' ? undefined : 1700 }}>
       <SectionHead level={1} eyebrow="GitHub analytics" title="Public engineering activity" lead="Real data from the GitHub REST and GraphQL APIs, collected by a scheduled workflow. Most of my professional work is in private company repositories, so it is not counted here." />
       {a.status === 'loading' && <div className="grid gap-4 sm:grid-cols-3" aria-busy="true">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton h-28" />)}</div>}
       {a.status === 'error' && <div role="alert" className="card p-6"><strong>Analytics data is unavailable.</strong><p className="text-muted">The data file could not be loaded ({a.message}). Nothing is shown rather than made-up numbers.</p></div>}
@@ -51,7 +51,7 @@ export default function Analytics() {
                   </li>))}</ul></section></Reveal>
             </div>
             {d.errors.length > 0 && <details className="card p-4 text-sm text-muted"><summary className="cursor-pointer">Data collection notes ({d.errors.length})</summary><ul className="mt-2 list-disc pl-5">{d.errors.map((e) => <li key={e}>{e}</li>)}</ul></details>}
-            <p className="text-sm text-muted">Source: <a className="text-accent hover:underline" href={profile.links.github} target="_blank" rel="noopener noreferrer">github.com/{profile.githubUser}</a>. Scope: {d.scope}</p>
+            <p className="text-sm text-muted">Source: <a className="text-accent underline underline-offset-4 hover:no-underline" href={profile.links.github} target="_blank" rel="noopener noreferrer">github.com/{profile.githubUser}</a>. Scope: {d.scope}</p>
           </div>
         )
       })()}

@@ -27,9 +27,9 @@ export default function Layout() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="sticky top-0 z-50 border-b border-line backdrop-blur-xl" style={{ background: 'color-mix(in srgb, var(--bg) 82%, transparent)' }}>
         <div className="container-x flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2 font-semibold" aria-label="Prasad Gugulothu, home">
-            <span className="mono grid h-8 w-8 place-items-center rounded-lg bg-accent text-sm font-bold text-[color:var(--on-accent)]">PG</span>
-            <span className="hidden sm:inline">Prasad Gugulothu</span>
+          <Link to="/" className="flex items-center gap-2 font-semibold">
+            <span aria-hidden className="mono grid h-8 w-8 place-items-center rounded-lg bg-accent text-sm font-bold text-[color:var(--on-accent)]">PG</span>
+            <span className="sr-only sm:not-sr-only">Prasad Gugulothu</span>
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {nav.map(([to, label]) => (

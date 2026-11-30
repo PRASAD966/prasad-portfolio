@@ -25,6 +25,8 @@ jobs:
       NODE_OPTIONS: --max-old-space-size=4096
       # Set to '1' only after résumé-reported metrics are approved for public disclosure.
       VITE_SHOW_METRICS: '0'
+      # Optional, OFF unless the repository variable VITE_GA_MEASUREMENT_ID is set (see docs/ANALYTICS.md).
+      VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4

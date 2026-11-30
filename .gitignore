@@ -12,3 +12,7 @@ Thumbs.db
 # approval-gated private data
 src/data/*.private.ts
 scripts/private-patterns.json
+
+# never commit private documents
+_private/
+reports/

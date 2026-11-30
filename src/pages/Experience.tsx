@@ -5,17 +5,17 @@ import { projects } from '../data/projects'
 import { skills, categories } from '../data/skills'
 import { SectionHead } from '../components/ui'
 import { useScrollTimeline } from '../animations/useScrollTimeline'
-import { useDocTitle } from '../hooks'
+import { usePageSeo } from '../hooks'
 
 const icon = { work: Briefcase, education: GraduationCap, cert: Award } as const
 
 export default function Experience() {
-  useDocTitle('Experience | Prasad Gugulothu', 'Python Developer | Generative AI & Automation at Nice Digitals since Jan 2025. B.Tech EEE, JNTUH. Python Full Stack certification.')
+  usePageSeo('experience')
   const ref = useRef<HTMLDivElement>(null)
   useScrollTimeline(ref)
   return (
     <div className="container-x section">
-      <SectionHead eyebrow="Experience" title="Career timeline" lead="From résumé: employment, education and certification." />
+      <SectionHead level={1} eyebrow="Experience" title="Career timeline" lead="From résumé: employment, education and certification." />
       <div ref={ref} className="relative grid gap-8 pl-9">
         <div className="absolute bottom-2 left-3 top-2 w-px bg-line" aria-hidden />
         <div data-gsap-line className="absolute bottom-2 left-3 top-2 w-px bg-accent" aria-hidden />

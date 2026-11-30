@@ -2,6 +2,7 @@ import { NavLink, Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { Github, Linkedin, ScrollProgress } from '../components/ui'
+import ConsentBanner from '../components/ConsentBanner'
 import { useEffect, useState } from 'react'
 import { useTheme } from '../hooks'
 import { pageVariants } from '../animations/variants'
@@ -21,6 +22,7 @@ export default function Layout() {
   return (
     <>
       <ScrollProgress />
+      <ConsentBanner />
       <div className="bg-blobs" aria-hidden><span /><span /></div>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="sticky top-0 z-50 border-b border-line backdrop-blur-xl" style={{ background: 'color-mix(in srgb, var(--bg) 82%, transparent)' }}>
@@ -78,6 +80,7 @@ export default function Layout() {
           <p>© {new Date().getFullYear()} {profile.name} · {profile.location}</p>
           <p className="mono text-xs">Diagrams are conceptual · Metrics are résumé-reported</p>
           <div className="flex gap-4">
+            <Link className="hover:text-fg" to="/privacy">Privacy</Link>
             <a className="hover:text-fg" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a className="hover:text-fg" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>

@@ -99,6 +99,38 @@ test('no private data in rendered pages', async ({ page }) => {
   }
 })
 
+test('prerendered routes carry their own title and canonical (indexable HTML)', async ({ request }) => {
+  const cases: [string, RegExp, string][] = [
+    ['projects/', /<title>Projects: AI Try-On/, 'projects/'],
+    ['projects/rankplex/', /<title>RankPlex: SEO Automation/, 'projects/rankplex/'],
+    ['expertise/', /<title>Expertise: Generative AI/, 'expertise/'],
+  ]
+  for (const [path, title, canon] of cases) {
+    const r = await request.get(path)
+    expect(r.status()).toBe(200)
+    const html = await r.text()
+    expect(html).toMatch(title)
+    expect(html).toContain(`<link rel="canonical" href="https://prasad966.github.io/prasad-portfolio/${canon}"`)
+  }
+  // GitHub Pages serves 404.html for unknown paths; it must not be indexable
+  const nf = await (await request.get('404.html')).text()
+  expect(nf).toContain('noindex')
+  expect(nf).not.toContain('rel="canonical"')
+})
+
+test('each page has exactly one h1', async ({ page }) => {
+  for (const r of ['', 'expertise', 'projects', 'projects/aivastra', 'architecture', 'analytics', 'experience', 'contact']) {
+    await page.goto(r)
+    await expect(page.locator('h1')).toHaveCount(1)
+  }
+})
+
+test('canonical updates on client-side navigation', async ({ page }) => {
+  await page.goto('')
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Architecture' }).click()
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://prasad966.github.io/prasad-portfolio/architecture/')
+})
+
 test('unknown route shows 404 view', async ({ page }) => {
   await page.goto('nope')
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()

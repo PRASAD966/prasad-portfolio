@@ -12,6 +12,7 @@ const Architecture = lazy(() => import('./pages/Architecture'))
 const Analytics = lazy(() => import('./pages/Analytics'))
 const Experience = lazy(() => import('./pages/Experience'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Privacy = lazy(() => import('./pages/Privacy'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const Fallback = () => (
@@ -33,6 +34,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="analytics" element={<Analytics />} />
             <Route path="experience" element={<Experience />} />
             <Route path="contact" element={<Contact />} />
+            <Route path="privacy" element={<Privacy />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

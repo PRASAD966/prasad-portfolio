@@ -9,7 +9,7 @@ import { stagger, fadeUp } from '../animations/variants'
 import { Counter, Logo, Magnetic, Marquee, Reveal, SectionHead, ExternalLink, Github, Linkedin } from '../components/ui'
 import NeuralHero from '../visualizations/NeuralHero'
 import { useAnalytics } from '../services/analytics'
-import { useDocTitle, useReducedMotion } from '../hooks'
+import { usePageSeo, useReducedMotion } from '../hooks'
 
 const Terminal = lazy(() => import('../visualizations/Terminal'))
 
@@ -48,7 +48,7 @@ function GitHubStrip() {
 }
 
 export default function Home() {
-  useDocTitle('Prasad Gugulothu | Generative AI & Python Engineer', 'Python Developer | Generative AI & Automation. LLMs, RAG, Agentic AI, computer vision and automation systems. Hyderabad, India.')
+  usePageSeo('')
   const [flagship, ...rest] = projects
   const words = profile.headline.split(' ')
   return (

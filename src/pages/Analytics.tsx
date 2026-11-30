@@ -3,7 +3,7 @@ import { Counter, Reveal, SectionHead } from '../components/ui'
 import Heatmap from '../visualizations/Heatmap'
 import LanguageChart from '../visualizations/LanguageChart'
 import { fmtDate } from '../utils'
-import { useDocTitle } from '../hooks'
+import { usePageSeo } from '../hooks'
 import { profile } from '../data/profile'
 import { Star } from 'lucide-react'
 
@@ -17,11 +17,11 @@ function Stat({ label, value, scope }: { label: string; value: number | null | u
 }
 
 export default function Analytics() {
-  useDocTitle('GitHub Analytics | Prasad Gugulothu', 'Real public GitHub statistics for PRASAD966, refreshed on a schedule.')
+  usePageSeo('analytics')
   const a = useAnalytics()
   return (
     <div className="container-x section">
-      <SectionHead eyebrow="GitHub analytics" title="Public engineering activity" lead="Real data from the GitHub REST and GraphQL APIs, collected by a scheduled workflow. Most of my professional work is in private company repositories, so it is not counted here." />
+      <SectionHead level={1} eyebrow="GitHub analytics" title="Public engineering activity" lead="Real data from the GitHub REST and GraphQL APIs, collected by a scheduled workflow. Most of my professional work is in private company repositories, so it is not counted here." />
       {a.status === 'loading' && <div className="grid gap-4 sm:grid-cols-3" aria-busy="true">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton h-28" />)}</div>}
       {a.status === 'error' && <div role="alert" className="card p-6"><strong>Analytics data is unavailable.</strong><p className="text-muted">The data file could not be loaded ({a.message}). Nothing is shown rather than made-up numbers.</p></div>}
       {a.status === 'ready' && (() => {

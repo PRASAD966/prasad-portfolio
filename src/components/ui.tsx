@@ -29,11 +29,12 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
   )
 }
 
-export function SectionHead({ eyebrow, title, lead, id }: { eyebrow: string; title: string; lead?: string; id?: string }) {
+export function SectionHead({ eyebrow, title, lead, id, level = 2 }: { eyebrow: string; title: string; lead?: string; id?: string; level?: 1 | 2 }) {
+  const H = (level === 1 ? 'h1' : 'h2') as 'h1' | 'h2'
   return (
     <header className="mb-10 grid gap-3">
       <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id} className="t-h2">{title}</h2>
+      <H id={id} className="t-h2">{title}</H>
       {lead && <p className="t-lead">{lead}</p>}
     </header>
   )

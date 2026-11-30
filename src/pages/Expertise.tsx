@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom'
 import { categories, skills } from '../data/skills'
 import { projects } from '../data/projects'
 import { Logo, SectionHead } from '../components/ui'
-import { useDocTitle, useIsCoarse, useWebGL } from '../hooks'
+import { usePageSeo, useIsCoarse, useWebGL } from '../hooks'
 
 const TechGlobe = lazy(() => import('../visualizations/TechGlobe'))
 
 export default function Expertise() {
-  useDocTitle('Expertise | Prasad Gugulothu', 'Technologies and engineering skills from résumé and project work: Generative AI, LLMs, RAG, computer vision, Python, automation.')
+  usePageSeo('expertise')
   const webgl = useWebGL(), coarse = useIsCoarse()
   const [cat, setCat] = useState<string>('All')
   const [project, setProject] = useState<string>('all')
@@ -19,7 +19,7 @@ export default function Expertise() {
 
   return (
     <div className="container-x section">
-      <SectionHead eyebrow="Technical expertise" title="A working toolkit, not a skill-meter" lead="Every item comes from my résumé or is a tool I use day to day. There are no proficiency percentages. Instead, each technology links to the project where I used it." />
+      <SectionHead level={1} eyebrow="Technical expertise" title="A working toolkit, not a skill-meter" lead="Every item comes from my résumé or is a tool I use day to day. There are no proficiency percentages. Instead, each technology links to the project where I used it." />
 
       <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
         {webgl && !coarse ? (

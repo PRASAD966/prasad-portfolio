@@ -1,0 +1,14 @@
+node_modules
+dist
+.env*
+*.pdf
+*.log
+test-results
+playwright-report
+.vite
+Thumbs.db
+.DS_Store
+
+# approval-gated private data
+src/data/*.private.ts
+scripts/private-patterns.json

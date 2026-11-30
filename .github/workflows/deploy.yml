@@ -1,0 +1,49 @@
+name: Deploy to GitHub Pages
+
+# Public deployment is intentionally manual until the owner approves the content.
+# Enable the schedule/push triggers below only after approval (see MAINTENANCE.md).
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   - cron: '27 */6 * * *'   # rebuild with fresh analytics
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+      # Set to '1' only after résumé-reported metrics are approved for public disclosure.
+      VITE_SHOW_METRICS: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/fetch-analytics.mjs
+      - run: npm run build
+      - run: npm run scan
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

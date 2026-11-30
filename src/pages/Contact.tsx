@@ -1,13 +1,13 @@
 import { MapPin, Mail } from 'lucide-react'
 import { profile } from '../data/profile'
 import { ExternalLink, Github, Linkedin, Magnetic, SectionHead } from '../components/ui'
-import { useDocTitle } from '../hooks'
+import { usePageSeo } from '../hooks'
 
 export default function Contact() {
-  useDocTitle('Contact | Prasad Gugulothu', 'Contact Prasad Gugulothu via LinkedIn or GitHub. Hyderabad, India.')
+  usePageSeo('contact')
   return (
     <div className="container-x section">
-      <SectionHead eyebrow="Contact" title="Let’s build something intelligent" lead="The best way to reach me is LinkedIn. I’m open to Python, Generative AI, LLM and automation engineering roles." />
+      <SectionHead level={1} eyebrow="Contact" title="Let’s build something intelligent" lead="The best way to reach me is LinkedIn. I’m open to Python, Generative AI, LLM and automation engineering roles." />
       <div className="grid gap-5 md:grid-cols-2">
         <div className="card grid gap-4 p-7">
           <Magnetic><ExternalLink className="btn btn-primary" href={profile.links.linkedin}><Linkedin size={16} /> Message me on LinkedIn</ExternalLink></Magnetic>

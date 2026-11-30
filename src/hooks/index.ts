@@ -1,3 +1,4 @@
+import seoData from '../data/seo.json'
 import { useEffect, useRef, useState, useCallback } from 'react'
 
 export function useReducedMotion(): boolean {
@@ -51,6 +52,34 @@ export function useWebGL(): boolean {
 export function useIsCoarse(): boolean {
   const [c] = useState(() => typeof matchMedia !== 'undefined' && (matchMedia('(pointer: coarse)').matches || matchMedia('(max-width: 720px)').matches))
   return c
+}
+
+export const SITE_ORIGIN = 'https://prasad966.github.io'
+
+/** Sets title, description, canonical and Open Graph tags for a route from src/data/seo.json (same source as the prerender). */
+export function usePageSeo(route: string, opts?: { noindex?: boolean }) {
+  useEffect(() => {
+    const seo = (seoData as Record<string, { title: string; description: string }>)[route]
+    const base = import.meta.env.BASE_URL
+    const url = `${SITE_ORIGIN}${base}${route ? route + '/' : ''}`
+    const set = (sel: string, attr: string, val: string, create?: () => HTMLElement) => {
+      let el = document.head.querySelector<HTMLElement>(sel)
+      if (!el && create) { el = create(); document.head.appendChild(el) }
+      el?.setAttribute(attr, val)
+    }
+    if (seo) {
+      document.title = seo.title
+      set('meta[name="description"]', 'content', seo.description)
+      set('meta[property="og:title"]', 'content', seo.title)
+      set('meta[property="og:description"]', 'content', seo.description)
+    }
+    set('link[rel="canonical"]', 'href', url)
+    set('meta[property="og:url"]', 'content', url)
+    const robots = opts?.noindex ? 'noindex' : null
+    const existing = document.head.querySelector('meta[name="robots"]')
+    if (robots) set('meta[name="robots"]', 'content', robots, () => Object.assign(document.createElement('meta'), { name: 'robots' }))
+    else existing?.remove()
+  }, [route, opts?.noindex])
 }
 
 export function useDocTitle(title: string, desc?: string) {

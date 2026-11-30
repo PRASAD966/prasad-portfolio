@@ -41,6 +41,12 @@ export const projects: CaseStudy[] = [
       { name: 'Text-to-image / image-to-image workflows', status: 'resume-reported' },
       { name: 'Catalogue workflows + Studio application', status: 'resume-reported' },
     ],
+    designNotes: [
+      "Separating GPU generation from the web/API layer lets the application stay responsive while heavy diffusion jobs run on dedicated GPU workers (RunPod).",
+      "ComfyUI expresses a generation pipeline as a node graph, which makes workflows inspectable and easy to iterate on compared with a single monolithic script.",
+      "LoRA / PEFT adapt a base diffusion model with a small set of trained weights, which is far cheaper than fine-tuning a full model.",
+      "Pose estimation (OpenPose) and image preprocessing (OpenCV) give the generator body structure to align garments against, rather than relying on the prompt alone.",
+    ],
     security: [
       'No company source code, credentials, model weights or internal topology are published.',
       'Diagrams on this site are conceptual and sanitized, not production infrastructure.',
@@ -55,7 +61,7 @@ export const projects: CaseStudy[] = [
     tagline: 'SEO Automation SaaS',
     status: 'Built and shipped',
     website: 'https://rankplex.cloud',
-    repoNote: 'Production codebase is not public. A public prototype exists: unlimited-google-rank-tracker.',
+    repoNote: 'The production codebase is private and is not published here.',
     problem: 'Agencies and site owners check keyword rankings and competitors manually, which does not scale across many domains.',
     objective: 'Automate rank tracking, competitor analysis and keyword research at scale with live job progress and automated reports.',
     contribution: [
@@ -76,6 +82,12 @@ export const projects: CaseStudy[] = [
       { label: 'Scraping success rate', note: 'approximate (résumé-reported)' },
       { label: 'Concurrent users', note: 'live job progress (résumé-reported)' },
       { label: '100-keyword report', note: 'approximate (résumé-reported)' },
+    ],
+    designNotes: [
+      "Rank checks are slow and failure-prone, so work is run as background jobs with live progress pushed over WebSockets instead of blocking a request.",
+      "Using more than one automation engine (Playwright, Selenium, Undetected-ChromeDriver) plus proxy / VPN rotation is a reliability measure for scraping workflows.",
+      "On a Linux server, Xvfb provides a virtual display for browsers, Supervisor keeps worker processes running, and Gunicorn serves the Flask app.",
+      "Pandas handles cleaning and aggregation of extracted data before it is stored in MySQL and turned into reports.",
     ],
     security: ['OAuth and SSL used in deployment (résumé).', 'Internal operational details and confidential business metrics stay private until approved.'],
     archId: 'seo',
@@ -99,6 +111,11 @@ export const projects: CaseStudy[] = [
       { challenge: 'Workflows must reach business tools', solution: 'Webhooks and REST API integration connect n8n / LangGraph flows to external systems.' },
     ],
     achievements: [],
+    designNotes: [
+      "RAG reduces unsupported answers by retrieving relevant document chunks first and asking the LLM to answer only from that context.",
+      "Chunking and a FAISS vector index make semantic search over private documents fast without sending the whole corpus to the model each time.",
+      "n8n handles integration glue (webhooks, REST calls to business tools), while LangGraph models multi-step agent decisions as an explicit state graph.",
+    ],
     security: ['No private documents, customer data or confidential workflows are exposed.', 'The interactive RAG demo is educational and uses fictional sample text.'],
     archId: 'rag',
     accent: '#3FB950',

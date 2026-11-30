@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink as Ext } from 'lucide-react'
 import { projects } from '../data/projects'
 import { Reveal, SectionHead } from '../components/ui'
-import { useDocTitle } from '../hooks'
+import { usePageSeo } from '../hooks'
 
 export default function Projects() {
-  useDocTitle('Projects | Prasad Gugulothu', 'Case studies: Aivastra AI virtual try-on, RankPlex SEO automation SaaS, and AI chatbots with RAG and agent workflows.')
+  usePageSeo('projects')
   return (
     <div className="container-x section">
-      <SectionHead eyebrow="Projects" title="Real-world case studies" lead="Company source code is private, so these case studies describe my contribution, stack and approach. Diagrams are conceptual, and screenshots are added only once approved." />
+      <SectionHead level={1} eyebrow="Projects" title="Real-world case studies" lead="Company source code is private, so these case studies describe my contribution, stack and approach. Diagrams are conceptual, and screenshots are added only once approved." />
       <div className="grid gap-6">
         {projects.map((p, i) => (
           <Reveal key={p.id} delay={0.05}>

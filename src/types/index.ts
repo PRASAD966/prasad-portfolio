@@ -29,6 +29,8 @@ export interface CaseStudy {
   /** Values are NOT stored here: they live in the git-ignored src/data/metrics.private.ts until approved. */
   achievements: { label: string; note: string }[]
   features?: { name: string; status: FeatureStatus }[]
+  /** General engineering rationale for the résumé-listed stack (not production telemetry). */
+  designNotes: string[]
   security: string[]
   archId: string
   accent: string

@@ -1,0 +1,46 @@
+{
+  "": {
+    "title": "Prasad Gugulothu | Generative AI & Python Engineer",
+    "description": "Python Developer | Generative AI & Automation at Nice Digitals. LLMs, RAG, Agentic AI, computer vision and automation systems. Hyderabad, India."
+  },
+  "expertise": {
+    "title": "Expertise: Generative AI, LLM, RAG & Automation | Prasad Gugulothu",
+    "description": "Technologies and engineering skills from résumé and project work: Generative AI, LLMs, RAG, computer vision, Python, Flask and browser automation."
+  },
+  "projects": {
+    "title": "Projects: AI Try-On, SEO Automation & RAG Agents | Prasad Gugulothu",
+    "description": "Case studies: Aivastra AI virtual try-on and catalogue generation, RankPlex SEO automation SaaS, and AI chatbots with RAG and agent workflows."
+  },
+  "projects/aivastra": {
+    "title": "Aivastra: AI Virtual Try-On & Catalogue Generation | Prasad Gugulothu",
+    "description": "Case study: diffusion-based virtual try-on and catalogue generation with ComfyUI, LoRA/PEFT, PyTorch, OpenPose, OpenCV, Flask REST APIs and RunPod GPU inference."
+  },
+  "projects/rankplex": {
+    "title": "RankPlex: SEO Automation SaaS Case Study | Prasad Gugulothu",
+    "description": "Case study: SEO automation with Playwright, Selenium, Flask-SocketIO live dashboards, MySQL and Linux deployment for rank tracking and keyword research."
+  },
+  "projects/ai-agents": {
+    "title": "AI Chatbots & Agent Workflows: RAG, n8n, LangGraph | Prasad Gugulothu",
+    "description": "Case study: RAG chatbots and agent workflows built with n8n, LangGraph, LangChain and FAISS, grounded in private documents, with an interactive RAG demo."
+  },
+  "architecture": {
+    "title": "AI System Architecture Explorer | Prasad Gugulothu",
+    "description": "Interactive conceptual architectures: image generation, virtual try-on, GPU inference, ComfyUI, RAG, agentic AI, SEO automation and REST API integration."
+  },
+  "analytics": {
+    "title": "GitHub Analytics for PRASAD966 | Prasad Gugulothu",
+    "description": "Real public GitHub statistics for PRASAD966: repositories, contributions heatmap and language distribution, refreshed on a schedule."
+  },
+  "experience": {
+    "title": "Experience: Python Developer, Generative AI & Automation | Prasad Gugulothu",
+    "description": "Python Developer | Generative AI & Automation at Nice Digitals since Jan 2025. B.Tech EEE, JNTUH. Python Full Stack Development certification."
+  },
+  "privacy": {
+    "title": "Privacy Note | Prasad Gugulothu",
+    "description": "What this portfolio does with your data: no tracking cookies today, optional consent-based analytics only if enabled, no forms and no data collection."
+  },
+  "contact": {
+    "title": "Contact Prasad Gugulothu | Generative AI & Python Engineer",
+    "description": "Contact Prasad Gugulothu via LinkedIn or GitHub. Generative AI and Python engineer based in Hyderabad, India."
+  }
+}

@@ -5,7 +5,7 @@ import { getProject, projects } from '../data/projects'
 import { Metric, Reveal, SectionHead, Conceptual } from '../components/ui'
 import { metricValue } from '../data/metrics'
 import { TryOnFlow, ApiFlow, ComfyConcept } from '../visualizations/AivastraGraphics'
-import { useDocTitle } from '../hooks'
+import { usePageSeo } from '../hooks'
 import NotFound from './NotFound'
 
 const ArchExplorer = lazy(() => import('../architecture/ArchExplorer'))
@@ -14,7 +14,7 @@ const RagDemo = lazy(() => import('../visualizations/RagDemo'))
 export default function CaseStudyPage() {
   const { id } = useParams()
   const p = getProject(id ?? '')
-  useDocTitle(p ? `${p.title}: ${p.tagline} | Prasad Gugulothu` : 'Not found', p?.objective)
+  usePageSeo(p ? `projects/${p.id}` : '404', { noindex: !p })
   if (!p) return <NotFound />
   const next = projects[(projects.indexOf(p) + 1) % projects.length]
   return (
@@ -40,6 +40,9 @@ export default function CaseStudyPage() {
 
       <section className="mt-12" aria-labelledby="tech"><SectionHead id="tech" eyebrow="Technology" title="Stack" />
         <div className="flex flex-wrap gap-2">{p.stack.map((s) => <span key={s} className="chip !text-sm !px-3 !py-1">{s}</span>)}</div></section>
+
+      <section className="mt-12" aria-labelledby="dn"><SectionHead id="dn" eyebrow="Engineering" title="Design notes" lead="Why this kind of stack suits the problem. General engineering rationale based on the technologies listed on my résumé, not production telemetry." />
+        <ul className="grid list-disc gap-2 pl-5 text-muted md:grid-cols-2 md:gap-x-10">{p.designNotes.map((n) => <li key={n}>{n}</li>)}</ul></section>
 
       <section className="mt-12" aria-labelledby="ch"><SectionHead id="ch" eyebrow="Engineering" title="Challenges and solutions" lead="Derived from the technologies and responsibilities listed on my résumé." />
         <div className="grid gap-4 md:grid-cols-3">{p.challenges.map((c) => (
